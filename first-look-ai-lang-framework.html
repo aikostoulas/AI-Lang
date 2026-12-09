@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A first look at the AI Lang Framework</title>
+<meta name="claude:search" content="A webinar worksheet for a first look at the AI Lang Framework on artificial intelligence in language education. An introduction explains the framework, the three steps and how answers are kept; participants then choose one of eight guidelines, say why they chose it and what it means, work through its competences and reflection questions, and test a point with a chatbot. Answers stay in the browser; participants can download a PDF or Word copy and email the PDF to the presenter. Styled like a quiet academic blog in cool grey-blue.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* VOICE: the user's blog (achilleaskostoulas.com, Twenty Twenty-Four with custom styles): calm, academic, unadorned.
+   IDEA: a reading desk: an introduction first, then the participant writes on the left while the source lies open on the right.
+   PICTURE: the framework laid out on the introduction (four principles, eight guidelines); the chosen principle's colour carries through.
+   COLOUR and TYPE: ice #EBEBEF page, ink #1C2930, ocean #37505D buttons, slate #96A5B2 lines; Inter headings at weight 400, Jost body; uppercase tracked button labels as on the blog.
+   LAYOUT: header with steps; Introduction one column; Orient two columns (writing | questions 2/3 + text 1/3); Engage and Try one column. */
+:root{
+  --bg:#EBEBEF; --surface:#F7F7F9; --sunk:#DCE0E6; --ink:#1C2930; --ocean:#37505D; --muted:#4E6370; --line:#C9D1D9; --azure:#CBD9E1;
+  --btn:#37505D; --btn-ink:#ffffff; --btn-hover:#1C2930;
+  --hard:#9A4A2E; --hard-soft:#F1E1D9; --help:#3F6B57; --help-soft:#DDEAE3;
+  --pI:#466577; --pI-bg:#D7E2E9; --pI-fg:#1B3341; --pII:#4F7464; --pII-bg:#D9E6E0; --pII-fg:#1D3A2D;
+  --pIII:#5E5C80; --pIII-bg:#E0DFEB; --pIII-fg:#2C2A50; --pIV:#8C5A45; --pIV-bg:#EDDFD8; --pIV-fg:#4F2A1C;
+  --pc:var(--ocean); --pc-bg:var(--sunk); --pc-fg:var(--ink);
+  --f-head:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-body:"Jost", "Avenir Next", Avenir, -apple-system, "Segoe UI", sans-serif;
+  --r:4px; --hh:110px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C2930; --surface:#22323B; --sunk:#2B3E49; --ink:#EBEBEF; --ocean:#CBD9E1; --muted:#A8B6C2; --line:#3E5664; --azure:#37505D;
+  --btn:#CBD9E1; --btn-ink:#1C2930; --btn-hover:#EBEBEF;
+  --hard:#E59B7C; --hard-soft:#3A2A24; --help:#9CCBB4; --help-soft:#22382F;
+  --pI:#9DB8C8; --pI-bg:#29404D; --pI-fg:#D3E2EC; --pII:#9CC2B1; --pII-bg:#25402F; --pII-fg:#D2E6DB;
+  --pIII:#B2B0D6; --pIII-bg:#34334F; --pIII-fg:#DEDDF2; --pIV:#D9A48D; --pIV-bg:#43302A; --pIV-fg:#F2D6CA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C2930; --surface:#22323B; --sunk:#2B3E49; --ink:#EBEBEF; --ocean:#CBD9E1; --muted:#A8B6C2; --line:#3E5664; --azure:#37505D;
+  --btn:#CBD9E1; --btn-ink:#1C2930; --btn-hover:#EBEBEF;
+  --hard:#E59B7C; --hard-soft:#3A2A24; --help:#9CCBB4; --help-soft:#22382F;
+  --pI:#9DB8C8; --pI-bg:#29404D; --pI-fg:#D3E2EC; --pII:#9CC2B1; --pII-bg:#25402F; --pII-fg:#D2E6DB;
+  --pIII:#B2B0D6; --pIII-bg:#34334F; --pIII-fg:#DEDDF2; --pIV:#D9A48D; --pIV-bg:#43302A; --pIV-fg:#F2D6CA; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hh) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-head);font-weight:400;line-height:1.2;letter-spacing:0;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--ink);text-underline-offset:.15em}
+a:hover{text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:14px 12px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand small{font-size:.9rem;color:var(--muted)}
+.brand strong{font-family:var(--f-head);font-weight:400;font-size:clamp(1.3rem,1.05rem + 1vw,1.75rem);line-height:1.15}
+.steps{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:none}
+.steps button{all:unset;cursor:pointer;white-space:nowrap;font-size:1rem;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+.steps button:hover:not([disabled]){color:var(--ink)}
+.steps button[aria-current="step"]{color:var(--ink);border-bottom-color:var(--ocean)}
+.steps button[disabled]{opacity:.45;cursor:not-allowed}
+.steps button:focus-visible{outline:2px solid var(--ocean);outline-offset:3px}
+.btn{font-family:var(--f-head);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.1rem;cursor:pointer;border-radius:var(--r);padding:.95rem 1.6rem;border:1px solid var(--ocean);background:transparent;color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;text-decoration:none;line-height:1.2}
+.btn:hover:not([disabled]){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.primary:hover:not([disabled]){background:var(--btn-hover);border-color:var(--btn-hover);color:var(--btn-ink)}
+.btn.quiet{border-color:transparent;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:1rem;font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:.15em;padding-inline:.4rem}
+.btn.quiet:hover:not([disabled]){background:transparent;border-color:transparent;color:var(--ink);text-decoration:none}
+.btn[disabled]{opacity:.5;cursor:progress}
+.btn:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+@media (max-width:600px){header.top{position:static}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <p class="brand"><small>EuroCALL AI SIG Webinar (December 2026)</small><strong>A first look at the AI Lang Framework</strong></p>
+    <nav aria-label="Steps"><ol class="steps" id="steps">
+      <li><button type="button" data-go="0">Introduction</button></li>
+      <li><button type="button" data-go="1">1 Orient</button></li>
+      <li><button type="button" data-go="2">2 Engage</button></li>
+      <li><button type="button" data-go="3">3 Try</button></li>
+    </ol></nav>
+  </div>
+</header>
+<input type="file" id="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" tabindex="-1" aria-hidden="true">
+
+<style>
+main{padding-block:28px 80px;display:flex;flex-direction:column;gap:24px}
+section.page{display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-size:.95rem;color:var(--muted)}
+h1{font-size:clamp(2.1rem,1.6rem + 1.8vw,3rem);line-height:1.12}
+h2{font-size:clamp(1.35rem,1.2rem + .5vw,1.6rem)}
+h3{font-size:1.3rem}
+.stack{display:flex;flex-direction:column;gap:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:16px}
+.note{background:var(--sunk);border-radius:var(--r);padding:12px 16px;max-width:80ch}
+.lab{font-weight:600;display:block}
+.hint{font-size:.9rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type=text],textarea,select{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;width:100%}
+:root[data-theme="dark"] :is(input[type=text],textarea,select){background:var(--surface)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(input[type=text],textarea,select){background:var(--surface)}}
+select{min-height:48px}
+textarea{resize:vertical;min-height:4.4em;line-height:1.5}
+textarea[disabled]{background:var(--sunk);cursor:not-allowed}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ocean);outline-offset:1px;border-color:var(--ocean)}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:4px}
+.narrow{max-width:820px;width:100%}
+[data-p="I"]{--pc:var(--pI);--pc-bg:var(--pI-bg);--pc-fg:var(--pI-fg)}
+[data-p="II"]{--pc:var(--pII);--pc-bg:var(--pII-bg);--pc-fg:var(--pII-fg)}
+[data-p="III"]{--pc:var(--pIII);--pc-bg:var(--pIII-bg);--pc-fg:var(--pIII-fg)}
+[data-p="IV"]{--pc:var(--pIV);--pc-bg:var(--pIV-bg);--pc-fg:var(--pIV-fg)}
+.ghead{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-size:1.25rem;line-height:1.3;margin:0;color:var(--ink)}
+.ghead .gtxt{text-wrap:balance;color:var(--pc-fg);font-weight:500}
+.pbadge{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r);background:var(--pc-bg);color:var(--pc-fg)}
+.pbadge svg{width:22px;height:22px}
+.gpreview{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:var(--r);background:transparent}
+.gq{font-style:italic;color:var(--muted);font-size:1.08rem}
+.confirm{border:1px solid var(--hard);background:var(--hard-soft);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.confirm .row{display:flex;flex-wrap:wrap;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<main class="wrap">
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.lede{display:flex;flex-direction:column;gap:14px;font-size:1.08rem;max-width:62ch}
+.draft{border:1px solid var(--ocean);border-left-width:6px;border-radius:var(--r);background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.draft .tag{font-family:var(--f-head);font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.1rem;color:var(--ocean)}
+.fw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pcard .ph{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-size:1.05rem}
+.pcard .pbadge{width:34px;height:34px}.pcard .pbadge svg{width:19px;height:19px}
+.pcard ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.98rem;line-height:1.4}
+.pcard li{display:grid;grid-template-columns:1.6rem minmax(0,1fr)}
+.pcard li span{color:var(--pc-fg);font-family:var(--f-head);font-weight:500;font-size:.95rem}
+.pcard li b{font-family:var(--f-head);font-weight:500;color:var(--pc-fg)}
+.fwcap{font-size:.9rem;color:var(--muted)}
+ol.path{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+ol.path li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+ol.path li::before{counter-increment:s;content:counter(s);font-family:var(--f-head);font-size:1.1rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--ocean);color:var(--ocean);display:grid;place-items:center}
+ol.path h3{font-size:1.2rem}
+.privacy{background:var(--sunk);border-left:6px solid var(--ocean);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
+.privacy>svg{width:44px;height:44px;color:var(--ocean);grid-row:span 2;margin-top:2px}
+.ptext{display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.ptext strong{font-weight:600}
+.pact{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px}
+.pconfirm{grid-column:2;border:1px solid var(--hard);background:var(--hard-soft);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.pconfirm .row{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}ol.path{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.fw{grid-template-columns:minmax(0,1fr)}.privacy{grid-template-columns:minmax(0,1fr)}.privacy>svg{grid-row:auto}.pact,.pconfirm{grid-column:1}}
+</style>
+  <!-- PAGE 0 · INTRODUCTION -->
+  <section class="page" id="p0" aria-labelledby="h0t">
+    <div class="intro">
+      <div class="stack" style="gap:18px">
+        <p class="eyebrow">Introduction</p>
+        <h1 id="h0t">About this resource</h1>
+        <div class="draft" role="note">
+          <span class="tag">Draft</span>
+          <p>This resource draws on a draft version of the AI Lang Guidelines (last revised 9 December 2026). Its content has not been granted full approval by the ECML.</p>
+        </div>
+        <div class="lede">
+          <p>The <em>Guidelines for the use of AI in language education</em> are being developed in the AI Lang project of the European Centre for Modern Languages (ECML). They rest on four principles: AI-assisted language education should be <strong>safe</strong>, <strong>responsible</strong>, <strong>purposeful</strong> and <strong>human-centred</strong>.</p>
+          <p>Each principle is put into practice through two guidelines, eight in all. Each guideline is translated into competences, written as questions, and each competence comes with reflection questions.</p>
+          <p>The Guidelines are a reflective tool, not a compliance checklist. The reflection questions are not meant to elicit correct answers: they are there to support your professional judgment, on your own or with colleagues.</p>
+        </div>
+      </div>
+      <div class="stack" style="gap:10px">
+        <h2>The framework at a glance</h2>
+        <div class="fw" id="fw"></div>
+        <p class="fwcap">Four principles, eight guidelines. You will work with one guideline in this worksheet.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:14px">
+      <h2>What you will do</h2>
+      <ol class="path">
+        <li><h3>Orient</h3><p>Choose a guideline and say why you chose it. Note what you think it means, why it is important, and how the uncritical, unethical, unreflective use of AI might compromise it. The competences and the text of the guideline are on the same page. You can copy your answers and paste them on the webinar Padlet.</p></li>
+        <li><h3>Engage</h3><p>Work through the reflection questions of one competence for a teaching situation you know. Mark the question you found hardest and the one you found most helpful.</p></li>
+        <li><h3>Try</h3><p>Test one point from your guideline with a general-purpose chatbot. Then keep a copy of your work, and send it to Achilleas if you wish.</p></li>
+      </ol>
+    </div>
+
+    <div class="panel narrow" role="group" aria-labelledby="names-h">
+      <h2 id="names-h">Your name</h2>
+      <p class="hint">If you are working in a group, add everyone’s name. The names appear on your PDF and Word copies and in the email to Achilleas.</p>
+      <div class="names" id="names"></div>
+      <div><button class="btn" type="button" id="add-name">+ Add another person</button></div>
+    </div>
+
+    <section class="privacy" aria-labelledby="pv-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M8 21h8M12 17v4"/><rect x="9" y="9" width="6" height="5" rx="1"/><path d="M10 9V7.5a2 2 0 0 1 4 0V9"/></svg>
+      <h2 id="pv-h">Your answers stay in this browser</h2>
+      <div class="ptext">
+        <p id="pv-store"><strong>Your answers are saved in this browser only, on this device.</strong> They are not sent to anyone. If you clear your browser data, use a private window or move to another device, they will not be there.</p>
+        <p>You can save your work for your own records: download it as a PDF or a Word document, or save a progress file to continue later.</p>
+        <p>Would you like to share your work with Achilleas? Download the PDF and email it to <a class="mail" href="mailto:achilleas@kostoulas.com">achilleas@kostoulas.com</a>.</p>
+        <p>Nothing leaves this page unless you paste it on the webinar Padlet or email it yourself. Anything you paste on the Padlet can be seen by others who have access to it.</p>
+        <p>Please do not enter personal data about real learners or colleagues, here or in a chatbot.</p>
+      </div>
+      <div class="pact">
+        <button class="btn primary" type="button" data-act="pdf">Download PDF</button>
+        <button class="btn" type="button" data-act="word">Download Word</button>
+        <button class="btn" type="button" data-act="save">Save progress file</button>
+        <button class="btn quiet" type="button" id="t-load">Load progress file</button>
+        <button class="btn quiet" type="button" id="t-clear">Clear my answers</button>
+      </div>
+      <div class="pconfirm" id="clearconfirm" hidden>
+        <p>This removes your answers from this browser. Download a copy first if you want to keep them.</p>
+        <div class="row"><button class="btn" type="button" id="cc-yes">Clear my answers</button><button class="btn" type="button" id="cc-no">Keep them</button></div>
+      </div>
+    </section>
+
+    <div class="navrow" style="justify-content:flex-end"><button class="btn primary" type="button" data-go="1">Start: Orient →</button></div>
+  </section>
+
+<style>
+.orient{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lcol{display:flex;flex-direction:column;gap:18px}
+.rcol{position:sticky;top:calc(var(--hh) + 16px);height:calc(100vh - var(--hh) - 32px);min-height:540px;display:grid;grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pane>.ph{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+.pane>.ph h2{font-size:1.3rem}
+.pane>.pb{overflow:auto;flex:1;min-height:0;padding:12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.empty{color:var(--muted);font-style:italic;padding:6px 4px}
+details.rq{border:1px solid var(--line);border-radius:var(--r);background:#fff}
+:root[data-theme="dark"] details.rq{background:var(--sunk)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) details.rq{background:var(--sunk)}}
+details.rq[open]{border-color:var(--pc)}
+details.rq>summary{list-style:none;cursor:pointer;padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:start}
+details.rq>summary::-webkit-details-marker{display:none}
+details.rq>summary:focus-visible,details.gs>summary:focus-visible{outline:2px solid var(--ocean);outline-offset:2px;border-radius:var(--r)}
+.rq .cnum{font-family:var(--f-head);font-weight:500;font-size:1.1rem;color:var(--pc-fg);min-width:1.5rem}
+.rq .ccan{font-weight:600}
+.rq .cdesc{grid-column:2;font-style:italic;color:var(--muted)}
+.chev{width:9px;height:9px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin:5px 4px 0 0}
+details[open]>summary .chev{transform:rotate(-135deg);margin-top:9px}
+.rq ul{margin:0;padding:4px 14px 14px 2.9rem;display:flex;flex-direction:column;gap:8px;line-height:1.5}
+details.gs{border-bottom:1px solid var(--line)}
+details.gs:last-child{border-bottom:0}
+details.gs>summary{list-style:none;cursor:pointer;padding:10px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--f-head);font-size:.98rem}
+details.gs>summary::-webkit-details-marker{display:none}
+details.gs[open]>summary{color:var(--pc-fg)}
+details.gs p{line-height:1.65;padding:0 4px 14px}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.copy{font:inherit;font-size:.82rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:4px 10px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.copy:hover:not([disabled]){color:var(--ink);border-color:var(--muted)}
+.copy[disabled]{opacity:.45;cursor:not-allowed}
+.copy:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.copy svg{width:14px;height:14px}
+.names{display:flex;flex-direction:column;gap:8px}
+.namerow{display:flex;gap:8px;align-items:center}
+.namerow input{flex:1}
+.iconbtn{font:inherit;cursor:pointer;width:44px;height:44px;flex:none;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}
+.iconbtn:hover{color:var(--ink);border-color:var(--muted)}
+.iconbtn:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.padlet{background:var(--sunk);border-left:6px solid var(--ocean);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.padlet .row{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){
+  .orient{grid-template-columns:minmax(0,1fr)}
+  .rcol{position:static;height:auto;min-height:0;display:flex;flex-direction:column}
+  .pane>.pb{overflow:visible}
+}
+</style>
+  <!-- PAGE 1 · ORIENT -->
+  <section class="page" id="p1" hidden aria-labelledby="h1t">
+    <div class="stack">
+      <p class="eyebrow">Step 1 of 3</p>
+      <h1 id="h1t">Orient</h1>
+    </div>
+    <div class="orient">
+      <div class="lcol">
+        <div class="panel">
+          <label class="lab" for="gsel">Select one guideline</label>
+          <select id="gsel"></select>
+          <p class="ghead gpreview" id="g1-preview" hidden></p>
+          <p class="gq" id="g1-gq" hidden></p>
+          <div class="confirm" id="gconfirm" hidden>
+            <p>Changing the guideline will clear the notes you have made so far.</p>
+            <div class="row"><button class="btn" type="button" id="gc-yes">Change guideline</button><button class="btn" type="button" id="gc-no">Keep current guideline</button></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="field">
+            <div class="frow"><label class="lab" for="oChoice">Why have you chosen this guideline?</label><button class="copy" type="button" data-copy="oChoice" aria-label="Copy your answer to: Why have you chosen this guideline?" data-needs-g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button></div>
+            <textarea id="oChoice" data-bind="oChoice" rows="3" data-needs-g></textarea>
+          </div>
+          <div class="field">
+            <div class="frow"><label class="lab" for="oMean">What do you think it means?</label><button class="copy" type="button" data-copy="oMean" aria-label="Copy your answer to: What do you think it means?" data-needs-g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button></div>
+            <textarea id="oMean" data-bind="oMean" rows="4" data-needs-g></textarea>
+          </div>
+          <div class="field">
+            <div class="frow"><label class="lab" for="oWhy">Why is it important?</label><button class="copy" type="button" data-copy="oWhy" aria-label="Copy your answer to: Why is it important?" data-needs-g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button></div>
+            <textarea id="oWhy" data-bind="oWhy" rows="4" data-needs-g></textarea>
+          </div>
+          <div class="field">
+            <div class="frow"><label class="lab" for="oRisk">In what ways might the uncritical, unethical, unreflective use of AI compromise this?</label><button class="copy" type="button" data-copy="oRisk" aria-label="Copy your answer to: In what ways might the uncritical, unethical, unreflective use of AI compromise this?" data-needs-g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button></div>
+            <textarea id="oRisk" data-bind="oRisk" rows="4" data-needs-g></textarea>
+          </div>
+          <p class="hint" id="o-hint">Select a guideline to start writing.</p>
+        </div>
+        <div class="padlet">
+          <h3>Share your answers on the Padlet</h3>
+          <p>Copy your answers and paste them on the webinar Padlet. Anything you paste there leaves this page and can be seen by others who have access to the Padlet.</p>
+          <div class="row"><a class="btn primary" href="https://padlet.com/aikostoulas/a-first-look-at-the-ecml-guidelines-s0261jiyiswdty1pm8so" target="_blank" rel="noopener">Open the Padlet</a><button class="btn" type="button" id="copyall" data-needs-g>Copy all my answers</button></div>
+        </div>
+        <div class="navrow"><button class="btn" type="button" data-go="0">← Introduction</button><button class="btn primary" type="button" data-go="2" id="to-engage" disabled>Next: Engage →</button></div>
+      </div>
+      <div class="rcol">
+        <section class="pane" aria-labelledby="rq-h">
+          <div class="ph"><h2 id="rq-h">You may want to reflect on these questions</h2></div>
+          <div class="pb" id="rq-body"><p class="empty">Select a guideline to see its competences and reflection questions.</p></div>
+        </section>
+        <section class="pane" aria-labelledby="gt-h">
+          <div class="ph"><h2 id="gt-h">The text of the guideline</h2></div>
+          <div class="pb" id="gt-body"><p class="empty">The text of your guideline will appear here.</p></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+<style>
+.cwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);max-width:820px;transition:opacity .15s}
+.cwrap:has(details[open]){border-color:var(--pc)}
+details.comp{border:0}
+.irr{display:flex;gap:8px;align-items:center;font-size:.92rem;color:var(--muted);padding:10px 16px 12px 3.4rem;border-top:1px solid var(--line);cursor:pointer}
+.irr input{width:18px;height:18px;accent-color:var(--ocean);flex:none}
+.cwrap.is-irr{background:var(--sunk);opacity:.6}
+.cwrap.is-irr .ccan,.cwrap.is-irr .cnum{color:var(--muted)}
+.cwrap.is-irr:hover,.cwrap.is-irr:focus-within{opacity:.85}
+details.comp>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary:focus-visible{outline:2px solid var(--ocean);outline-offset:2px;border-radius:var(--r)}
+.comp .cnum{font-family:var(--f-head);font-weight:500;font-size:1.2rem;color:var(--pc-fg);min-width:1.6rem}
+.comp .ccan{font-weight:600}
+.comp .cdesc{grid-column:2;font-style:italic;color:var(--muted)}
+.cside{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.badge{font-size:.82rem;color:var(--muted);background:var(--sunk);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.qs{border-top:1px solid var(--line);padding:6px 16px 16px;display:flex;flex-direction:column}
+.q{padding:14px 0;border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.q:last-child{border-bottom:0}
+.qtext{font-size:1.08rem;line-height:1.5;max-width:65ch}
+.marks{display:flex;flex-wrap:wrap;gap:6px}
+.mark{font:inherit;font-size:.88rem;cursor:pointer;border-radius:999px;padding:5px 13px;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.mark:hover{color:var(--ink)}
+.mark:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.mark.hard[aria-pressed="true"]{background:var(--hard-soft);color:var(--hard);border-color:var(--hard)}
+.mark.help[aria-pressed="true"]{background:var(--help-soft);color:var(--help);border-color:var(--help)}
+.q.is-hard{box-shadow:inset 3px 0 0 var(--hard);padding-left:12px}
+.q.is-help{box-shadow:inset 3px 0 0 var(--help);padding-left:12px}
+.q.is-hard.is-help{box-shadow:inset 3px 0 0 var(--hard),inset 6px 0 0 var(--help);padding-left:14px}
+.choice{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.choice:first-of-type{border-top:0;padding-top:0}
+.choice .tag{font-weight:600}
+.choice.hard .tag{color:var(--hard)} .choice.help .tag{color:var(--help)}
+.choice .picked{font-size:1.05rem}
+.choice .picked.empty{color:var(--muted);font-style:italic}
+@media (max-width:520px){.irr{padding-left:16px}details.comp>summary{grid-template-columns:auto 1fr}.cside{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+</style>
+  <!-- PAGE 2 · ENGAGE -->
+  <section class="page" id="p2" hidden aria-labelledby="h2t">
+    <div class="stack">
+      <p class="eyebrow">Step 2 of 3</p>
+      <p class="ghead" id="g2-chip"></p>
+      <h1 id="h2t">Competences and reflection questions</h1>
+    </div>
+    <div class="note"><p>Open one competence and work through its reflection questions together. Answer them for a teaching situation one of you knows. If you have time, open a second competence. You can grey out competences that are not very relevant to your professional situation. Then mark the question you found <strong>hardest</strong> and the one you found <strong>most helpful</strong>.</p></div>
+    <div class="field narrow">
+      <label class="lab" for="situation">The teaching situation we have in mind</label>
+      <input type="text" id="situation" data-bind="situation" placeholder="e.g., a Year 9 English class, about 25 learners, B1">
+    </div>
+    <div class="stack" id="comps"></div>
+    <div class="panel narrow" aria-labelledby="choices-h">
+      <h3 id="choices-h">Your choices</h3>
+      <div class="choice hard">
+        <span class="tag">Hardest</span>
+        <p class="picked" id="pick-hard"></p>
+        <label class="sr" for="hardWhy">Why was it hard?</label>
+        <textarea id="hardWhy" data-bind="hardWhy" rows="2" placeholder="Why was it hard? The wording, missing context, no obvious answer…"></textarea>
+      </div>
+      <div class="choice help">
+        <span class="tag">Most helpful</span>
+        <p class="picked" id="pick-help"></p>
+        <label class="sr" for="helpWhy">Why was it helpful?</label>
+        <textarea id="helpWhy" data-bind="helpWhy" rows="2" placeholder="Why was it helpful?"></textarea>
+      </div>
+    </div>
+    <div class="navrow narrow"><button class="btn" type="button" data-go="1">← Back</button><button class="btn primary" type="button" data-go="3">Next: Try →</button></div>
+  </section>
+
+<style>
+.probe{border-left:4px solid var(--pc);background:var(--pc-bg);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.probe p{font-size:1.15rem;line-height:1.45}
+.check{display:flex;gap:8px;align-items:center}
+.check input{width:18px;height:18px;accent-color:var(--ocean)}
+.finish{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ocean);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+.finish .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ol.send{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+ol.send>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:6px 12px;align-items:start}
+ol.send>li::before{counter-increment:s;content:counter(s);grid-row:span 2;font-family:var(--f-head);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--ocean);color:var(--ocean);display:grid;place-items:center}
+ol.send .row{grid-column:2}
+.addr{font-weight:600;overflow-wrap:anywhere}
+</style>
+  <!-- PAGE 3 · TRY -->
+  <section class="page" id="p3" hidden aria-labelledby="h3t">
+    <div class="stack">
+      <p class="eyebrow">Step 3 of 3</p>
+      <p class="ghead" id="g3-chip"></p>
+      <h1 id="h3t">Try it with a chatbot</h1>
+    </div>
+    <div class="panel narrow">
+      <p>Test one point from your guideline with a general-purpose chatbot. Here is a suggestion for your guideline. You can also test something else you noticed.</p>
+      <div class="probe"><span class="eyebrow" id="probe-label"></span><p id="probe-text"></p></div>
+      <p class="hint">Do not enter personal data about real learners or colleagues.</p>
+      <label class="check"><input type="checkbox" id="skipped" data-bind="skipped"> We skipped this step</label>
+      <div class="field"><label class="lab" for="tool">Chatbot we used</label><input type="text" id="tool" data-bind="tool" placeholder="Name of the tool"></div>
+      <div class="field"><label class="lab" for="prompt">What we asked</label><textarea id="prompt" data-bind="prompt" rows="3" placeholder="Paste or type your prompt"></textarea></div>
+      <div class="field"><label class="lab" for="notice">What did we notice?</label><textarea id="notice" data-bind="notice" rows="3" placeholder="What it did well, what it got wrong, what surprised you…"></textarea></div>
+    </div>
+    <div class="finish narrow">
+      <h3>Keep a copy for your records</h3>
+      <p>Your answers are saved in this browser only. Download a copy if you want to keep it.</p>
+      <div class="row"><button class="btn primary" type="button" data-act="pdf">Download PDF</button><button class="btn" type="button" data-act="word">Download Word</button><button class="btn" type="button" data-act="save">Save progress file</button></div>
+    </div>
+    <div class="finish narrow" aria-labelledby="send-h">
+      <h3 id="send-h">Send your work to Achilleas</h3>
+      <p>Sharing is optional. Nothing is sent unless you send the email yourself.</p>
+      <ol class="send">
+        <li><span>Download your work as a PDF.</span><div class="row"><button class="btn" type="button" data-act="pdf">Download PDF</button></div></li>
+        <li><span>Write a new email to <span class="addr">achilleas@kostoulas.com</span>.</span><div class="row"><a class="btn primary mail" href="mailto:achilleas@kostoulas.com">Open an email</a><button class="btn" type="button" id="copyaddr">Copy the address</button></div></li>
+        <li><span>Attach the PDF you downloaded and send the email.</span><span class="hint">If the button does not open your email program, copy the address and write the email yourself.</span></li>
+      </ol>
+    </div>
+    <div class="navrow narrow"><button class="btn" type="button" data-go="2">← Back</button></div>
+  </section>
+</main>
+<style>
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r);font-size:.95rem;max-width:calc(100% - 32px);z-index:20;box-shadow:0 6px 24px rgb(0 0 0 / .18)}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+{
+const PQ = {
+  I:"Are our uses of artificial intelligence in language education legally compliant, transparent and low-risk?",
+  II:"Does our use of AI position our teaching as a force for positive change?",
+  III:"How does AI add genuine pedagogical value and improve the quality of teaching and learning?",
+  IV:"How can teachers and learners use AI reflectively and maintain professional agency?"};
+const PN = {I:"safe",II:"responsible",III:"purposeful",IV:"human-centred"};
+/* Guideline text: AI Lang Guidelines v7 (as on the AI Lang site, December 2026). Section labels are the terms set in bold in the source. */
+const DATA = [
+{id:1,p:"I",title:"Comply with existing legal requirements and institutional standards",
+ paras:[
+ ["Overview","Although competent authorities, both at national and supranational (e.g., European Union) level, are beginning to address some challenges associated with the growth of artificial intelligence (see Section 1.3), the use of AI in education remains largely untested legal territory (Havinga et al., 2024; Holmes & Porayska-Pomsta, 2023). As language teachers cannot yet confidently rely on conventional practice or established legal precedent, caution and informed judgment are necessary to ensure that their practices are compliant with any existing legislation and consistent with the policies and standards of their institution. Some considerations they need to bear in mind relate to terms of service and age restrictions, copyright and intellectual property, and accountability and transparency. Sometimes, institutional policies might provide guidance on some or all of these areas; where such policies exist, teachers should familiarise themselves with them and ensure that their use of AI tools aligns with institutional expectations."],
+ ["Restrictions","Regarding possible restrictions, teachers should ensure that the use of AI tools in language education does not result in students being exposed to content or interactions that are prohibited by local law. Additionally, they should be aware of any restrictions in the legally binding terms of service of the applications they use, such as terms that might require paid plans for institutional or professional use or terms that restrict use to older individuals (typically 13+ or 18+). Institutional procurement or IT policies may also restrict which tools are approved for use with learners. Teachers should also ensure that learners are legally competent to consent to the terms of service (or, alternatively, they should seek permission from their parents or guardians), and that users or their guardians are proficient in the language in which the terms and conditions are stated, in order to ensure informed consent."],
+ ["Copyright","The ability of generative AI to generate, remix or translate content such as text, images and videos can also give rise to legal concerns, especially when AI tools are used to produce simplified or translated versions of copyrighted content. While legal provisions regarding copyright vary, sometimes permitting limited educational use, language teachers should nevertheless ensure that all AI-generated content used in class is properly attributed and that ownership of intellectual property (including that of the learners) is respected. Where policies on academic integrity or intellectual property exist, which address and identify AI-generated content, these should inform teachers’ practice. This can be done, for example, by adding information about the original source and the methods used to adapt the text. Schools and education systems might need to generate policies to ensure consistent application of these practices."],
+ ["Fairness, Accountability, Transparency and Ethics","A third set of legal concerns relates to accountability and transparency, or what is sometimes termed the Fairness, Accountability, Transparency and Ethics (FATE) requirement (Memarian & Doleck, 2023). Whether planning learning experiences or engaging in assessment, teachers should be aware of the complexities associated with delegating tasks to non-accountable agents, such as agentic AI systems that can complete tasks or make decisions without being held legally, ethically or professionally responsible for the outcomes. In other words, teachers must be aware of their own responsibility for poor learning outcomes, unfair assessments, or inappropriate learning experiences resulting from automated methods. Institutional accountability frameworks, where they exist, should make explicit how responsibility is allocated when AI is involved in consequential decisions about learners."]],
+ comps:[
+ {n:1,can:"I can understand and use AI tools lawfully",desc:"How confidently can I check that the AI tools I use align with local, national and institutional legal frameworks?",questions:["Where can I verify that a tool meets legal or institutional standards?","Do I check and summarise the main points of a tool’s terms before students use it?","How do I ensure learners (or guardians) understand what they agree to?","What steps do I take to prevent exposure to illegal or harmful content?"]},
+ {n:2,can:"I can protect intellectual property",desc:"How well can I ensure that the content I (co)generate with AI adheres to intellectual property laws?",questions:["How do I attribute adapted or AI-generated materials? Would my attribution practices hold up if questioned by a colleague, a learner, or a rights-holder?","How do I safeguard learners’ creative work from being reused without consent?","How am I modelling the intellectual property practices I expect from my learners when they use AI?"]},
+ {n:3,can:"I can maintain responsibility for the use of AI in my teaching",desc:"How do I remain legally and professionally accountable for tasks I delegate to AI applications?",questions:["Why do I need AI to assist in this task, instead of relying on other tools?", "Do any of my AI-supported tasks constitute high-risk uses (as defined by the legal framework in my context)?", "Do I need institutional authorisation for any activities that involve AI?", "According to the policies in my place of work, who is accountable in case AI-generated materials or feedback prove problematic?"]}],
+ probe:"Find the chatbot's terms: minimum age, conditions for institutional or professional use."},
+{id:2,p:"I",title:"Safeguard the data security and digital safety of all participants",
+ paras:[
+ ["Overview","Education providers have an ethical responsibility, or duty of care, to ensure the privacy and data security of people involved in language teaching and learning. Existing legislation, some of which predates the widespread adoption of artificial intelligence, generally provides robust frameworks, but cannot fully anticipate the pace and complexity of technological development. This means that legal compliance, though necessary, does not always provide sufficient protection for users in language education, where activities routinely involve the sharing of personal narratives, voice recordings and written samples, and where learners are often minors or members of vulnerable populations whose data warrants heightened protection."],
+ ["Collecting learner data","Artificial intelligence applications function by collecting learner data, such as voice recordings or writing samples, and reacting to such input. For example, when a learner engages with a conversational agent for speaking practice, conversations about personal experiences may be retained; similarly, texts on controversial topics, produced for developing writing skills, might be retained by AI-supported feedback applications. Applications might also harvest data beyond what is strictly required for educational purposes, such as personal identifiers (cookies), device information, or engagement and behavioural metrics (Liu & Khalil, 2023). Such practices are generally legal, assuming informed consent (see Guideline 1). However, digital tools need to be vetted to ensure that their data collection practices align with pedagogical needs and that issues of informed consent are appropriately addressed and documented."],
+ ["Metadata","Educators should also be aware that user content (e.g., prompts, voice samples) and metadata might be retained in ways that are hard (or, at times, impossible) to erase. This can be problematic, as obsolete or poorly managed data storage systems may pose privacy risks. Even anonymised data might be compromised through accidental exposure or used for profiling (e.g., revealing association with minoritised linguistic groups, learning differences, or non-academic attributes like sexual, religious and political affiliations). Especially when working with vulnerable individuals, such as underage learners, migrants, refugees and asylum seekers, AI use is best limited to trusted applications, and users need to be educated about data security best practices, such as minimising the disclosure of personally identifiable information in prompts and uploads, avoiding the sharing of identifiable work and reporting suspected breaches promptly through established institutional channels."],
+ ["Data mining","Another issue that warrants careful consideration is the possibility of data mining, an issue not restricted to AI applications, but amplified in them. Such practices become problematic when data generated in educational settings are repurposed for unauthorised machine training, commercial or even surveillance purposes. Data mining can also be an issue when an application uses user-provided data (and possibly metadata) for training the AI model or learner profiling. While such profiles can help personalise learning, they also raise questions of consent and representation. They can also exacerbate linguistic bias, and (where AI-assisted assessment is allowed) they might result in flawed assessment outcomes. Educators need to monitor how learners are guided through content, and they should use their professional judgment to adapt or override AI suggestions."]],
+ comps:[
+ {n:4,can:"I can identify what types of data are collected by AI applications, which might be misused",desc:"How confidently can I identify what types of data (e.g., voice recordings, writing samples, metadata) are collected when using AI applications in language education?",questions:["What routines do I have (or can I put in place) for checking whether AI tools require learners to sign in, and (if so) what data they collect?","How do I decide whether data collection by AI applications is pedagogically needed and proportionate for language learning purposes?","What procedures do I have (or can I put in place) for deleting user data or preventing it from being used for purposes beyond the classroom?","How might I adapt the use of AI tools to protect learners’ rights and identities?"]},
+ {n:5,can:"I can raise awareness about the data AI applications gather and its possible uses and misuses",desc:"How successfully can I raise awareness of learners, colleagues and parents about risks to data privacy?",questions:["Are there learners in my classroom whose personal data could put them at risk if mishandled?","How might I explain data privacy risks to learners or colleagues in accessible and practical terms?","How might I involve learners in reviewing the privacy settings of a tool we use together?","What should I discuss with my class or team about the implications of learner profiling?"]}],
+ probe:"Check whether the chatbot needs a sign-in, what it collects, and how to delete conversations."},
+{id:3,p:"II",title:"Promote social justice, linguistic and cultural diversity",
+ paras:[
+ ["Overview","Just like other learning materials (Apple, 1992), AI systems encode structural hierarchies in language education. They reflect the priorities, blind spots and power structures of the contexts in which they were designed, and the languages, cultures and epistemologies that dominate their training data. In language education, where questions of identity, belonging and linguistic diversity are central, this is not an abstract concern. Guideline 3 therefore calls on language teachers to move beyond unreflective adoption of AI tools, towards a critically informed and transformative practice that actively uses AI as a lever for greater equity and inclusion."],
+ ["Linguistic diversity","Artificial intelligence holds both promise and risk for linguistic diversity. Power disparities between languages, linguistic varieties, and linguistic communities are well documented in the literature (e.g., Pennycook, 2021; Phillipson, 1992; Rosa, 2019). Artificial intelligence can counteract this potential bias by providing easier access to authentic or adapted materials in languages for which published learning resources may not be available. However, the uncritical use of AI in language education may amplify such disparities, as large language models (LLMs) tend to privilege languages (and varieties within languages) with high online visibility and status in AI output (Navigli et al., 2023), whereas under-resourced languages, including many heritage languages, may be entirely absent. Challenging such bias might involve deliberately prompting AI tools in ways that surface marginalised languages, varieties and perspectives. It could also involve greater awareness of, and transparency about, the language varieties used as a model during accuracy-focused work, or a broader range of corrective alternatives."],
+ ["Cultural bias","AI tools do not enter language classrooms free of cultural bias: the datasets on which large language models are trained tend to reflect the norms of dominant social groups, which could exacerbate processes of cultural hegemony and epistemic injustice (Fricker, 2007; Resnik, 2025; Stracke, 2024). When this goes unrecognised, and language education is further reduced to instrumental goals, learners’ identities and cultural capital risk marginalisation (Angelo, 2021; Atari et al., 2023; Helm et al., 2024). With appropriate training and resources, teachers who approach AI output critically, rather than as “objective” or “authoritative”, are well placed to resist these tendencies, and to design AI-assisted activities that connect to established traditions of critical language pedagogy by actively affirming learners’ cultural and linguistic repertoires (Jeon et al., 2025; Krulatz et al., 2018; Norton & Toohey, 2011)."],
+ ["Socially just","Ensuring that AI-supported language education remains socially just also depends on the availability of technological infrastructure as well as the equitable and sustainable participation in digitally mediated learning environments, as described in the UN Sustainable Development Goals (United Nations, 2015). This involves addressing infrastructure barriers, such as disparities in access to electricity and high-speed internet (Bird et al., 2020; Broadband Commission for Sustainable Development, 2020), as well as barriers related to teachers’ and learners’ beliefs, digital confidence and opportunities for sustained training (Fuller, 1969; George et al., 2006; Venkatesh, 2022). To that end, developing the teachers’ Technological Pedagogical Content Knowledge (TPACK; Mishra & Koehler, 2006) constitutes an important step that enables educators to exercise informed professional judgment, critically evaluate AI tools, and design contextually responsive pedagogies that mitigate inequity rather than reproduce it."]],
+ comps:[
+ {n:6,can:"I can use AI applications in ways that sustain linguistic diversity",desc:"How effectively does my use of AI sustain or promote linguistic diversity?",questions:["Which languages and varieties are represented in the AI tools I use, and which are absent or poorly served?","How do I ensure that feedback or resources reflect multiple linguistic varieties and registers?","When I use AI for accuracy-focused feedback, do I specify which language variety or register is the target, and do I share that information transparently with learners?","Is the AI output I use reproducing the same linguistic hierarchies I would challenge in a conventional textbook?","How might instances of linguistic bias in AI output be treated as pedagogical opportunities?"]},
+ {n:7,can:"I can mitigate algorithmic bias",desc:"How vigilantly do I ensure that AI output in my class does not reproduce biases towards certain knowledge, voices and values?",questions:["Whose perspectives or interests are represented in the data that my AI tools rely on?","What prompting strategies might I use to actively generate an inclusive range of perspectives, knowledge systems or cultural framings?","What is my process for reviewing AI-generated content for bias before it reaches learners?","How do I create space for learners to bring their own knowledge and cultural perspectives into dialogue with AI output?"]},
+ {n:8,can:"I can ensure that the AI tasks I design are accessible to all learners",desc:"How do I make sure that the AI tasks I design are accessible to all learners?",questions:["What disparities in access to AI tools am I aware of in my context?","How can I adapt my teaching to accommodate learners with limited access or skills?","What resources or partnerships can I use to bridge these gaps?"]}],
+ probe:"Ask for feedback on a short learner text twice, once naming a target variety and register and once not, and compare."},
+{id:4,p:"II",title:"Foster environmental sustainability",
+ paras:[
+ ["Environmental footprint","Artificial intelligence has immense potential to transform language education, yet it also introduces a range of social and environmental responsibilities. The environmental footprint of AI tools, including carbon emissions, water usage and energy demands, has become a pressing concern (Luccioni et al., 2023). Building the necessary infrastructure, such as servers, computers and data centres, contributes heavily to resource consumption and environmental degradation, and the training of large language models also results in significant greenhouse gas emissions. Additionally, data centres generate substantial heat and require advanced cooling systems, leading to intensive water consumption."],
+ ["Calibrated use","Sustainable integration therefore requires calibrated use, rather than routine default use. At the level of classroom practice, educators can reduce unnecessary computation by designing prompts and workflows to maximise the quality of responses while minimising energy use. Another sustainable practice is to evaluate when and why to use AI. For example, when visuals are needed for teaching materials, existing image banks or open-access libraries may be preferable to prompting AI to generate new images. Similarly, for some information-seeking tasks, conventional web searches may entail substantially lower energy costs (10-30 times less energy) than AI-generated content (De Vries, 2023). At the institutional and provider levels, sustainability also depends on transparency and accountability. Encouraging AI vendors to disclose environmental metrics, such as carbon and water use per operation or per user, would enable educators and education systems to better understand and weigh the often-invisible externalities of AI deployment. This perspective is now endorsed across leading research communities in both environmental science and education."],
+ ["IDEA framework","One way to ensure that this potential is met would be to develop competences in effective prompting. The IDEA framework (Park & Choo, 2025) presented below helps guide this process, promoting clear and purposeful prompt design and iterative refinement."]],
+ comps:[
+ {n:9,can:"I can understand the environmental consequences of using AI in language education",desc:"How well am I informed about the environmental consequences of AI use in language education?",questions:["How do the tools I use affect people and ecosystems beyond my classroom?","What invisible costs (energy, data, labour) accompany apparently simple digital actions in my teaching practice?"]},
+ {n:10,can:"I can reduce the impact of AI use in my classroom",desc:"To what extent can I reduce the environmental impact of my AI use?",questions:["When planning lessons, do I consider whether a low-impact or analogue alternative could achieve the same goal?","How do I plan, refine, and evaluate my prompts to maximise efficiency in AI use?"]},
+ {n:11,can:"I can promote environmental sustainability when using AI",desc:"How effectively do I teach and model environmentally sustainable uses of AI?",questions:["How do I share examples of environmentally or socially responsible practice with colleagues?","What institutional policies or collaborations could reduce the environmental and social footprint of AI in education?"]}],
+ probe:"Take one planned activity, ask the chatbot for a low-tech alternative, and judge whether it would do."},
+{id:5,p:"III",title:"Enhance theory- and policy-informed language pedagogy",
+ paras:[
+ ["Overview","The effective use of artificial intelligence in language education is a function of the quality of uses rather than the quantity of AI tools and AI-supported activities. Quality, in this context, refers to how rich, inclusive and engaging language learning experiences are, and how artificial intelligence improves learning outcomes."],
+ ["Meaningful interaction","Effective language learning requires opportunities for meaningful interaction. This is an area where AI-powered conversational agents might prove helpful, by providing learners with low-stakes spaces for extended communicative practice, particularly in contexts where access to target language speakers is limited (Bibauw et al., 2019; see also Guideline 6). Such interactions can be designed to foreground meaning-making rather than formal accuracy, aligning with communicative and task-based approaches to language teaching (Ellis, 2003; Long, 2015). Additionally, AI can be used to efficiently generate materials for open-ended, contextualised tasks that require learners to negotiate meaning, express personal perspectives and engage in genuine communicative exchange, rather than mechanical practice. Using effective prompting (i.e., clear learning goals, defined outcomes and evaluation criteria; see also Section 2.4), such activities could draw on the learners’ interests, experiences and linguistic repertoires, and provide necessary scaffolding to support the implementation of the tasks. Used in this way, artificial intelligence can be deployed to support the development of communicative competence, aligning with contemporary policy frameworks."],
+ ["Differentiation","Additionally, AI tools can serve as valuable assistants in addressing class heterogeneity by supporting the differentiation of learning goals, content and tasks. They enable teachers to tailor materials to individual learners’ levels, interests and needs, providing more personalised and inclusive instruction. For instance, speech-to-text functions can assist students who benefit from written transcriptions of spoken language, supporting learners with hearing difficulties or those who process information better visually. Conversely, text-to-speech functions can enhance language learning by introducing more spoken input, aiding pronunciation, listening comprehension and fluency. Teachers can generate multiple sets of exercises from the same input or adapt learning materials to match students’ language proficiency levels. Language teachers can enhance language learning by developing multimodal learning supports assisted by AI, such as visuals, graphics, videos, interactive exercises and other multimedia resources."],
+ ["Assessment","Just as it has transformed classroom reality, the emergence of AI has radically changed assessment in language learning (Kherbouche, 2026). Traditional analogue assessment formats, such as essays and presentations, can no longer be unproblematically regarded as evidence of learning. AI challenges teachers to rethink evaluation practices, shifting the focus from artefacts of knowledge to the learning process, collaborative learning and the development of communicative competence. While mindful of legal restrictions on high-stakes assessment, teachers can leverage the ability of AI to provide learners with positive and constructive comments for feedback purposes in a number of ways, such as providing students with personalised feedback and feedforward based on transparent assessment criteria, or organising structured peer and group assessment. Furthermore, AI-assisted assessment can help mitigate some cases of unreliability in human assessment, such as teacher fatigue, timing (within the academic calendar or within a day), the examiner’s physical or psychological state, the sequence of student submissions and subjective overreactions to certain error types, etc., which have been well documented before the emergence of AI (Fleming, 2007)."]],
+ comps:[
+ {n:12,can:"I can use AI in ways that foreground meaning-making and authenticity",desc:"How consistently do my AI-assisted practice opportunities foreground meaning-making and authentic language use?",questions:["When I use conversational agents or AI-generated tasks for communicative practice, am I clear about what communicative goals I want learners to achieve?","When AI interaction prioritises formal accuracy over meaningful communication, how do I notice this, and what do I do about it?","How do I compare the quality of communicative engagement in AI-supported activities with that in teacher-led or peer interaction tasks?"]},
+ {n:13,can:"I can design clearly structured language learning tasks with the help of AI",desc:"To what extent do the tasks I design with AI support have clear learning goals, defined communicative outcomes and transparent evaluation criteria?",questions:["How do I ensure that the outcomes of AI-supported communicative tasks are defined broadly enough to allow for genuine language use, rather than channelling learners towards a single expected response?","When designing AI-supported tasks, can I co-create prompts with learners to draw on their interests, experiences and linguistic repertoires?","When an AI-supported communicative task does not produce the learning outcomes I intended, what does my process for reviewing and revising the task look like?"]},
+ {n:14,can:"I can personalise language learning experiences through the use of AI",desc:"How successfully can I use AI tools to personalise learning?",questions:["Which elements of my teaching (e.g., goals, content, tasks, feedback) am I currently differentiating with AI?","How might I use speech-to-text, text-to-speech or other assistive AI functions to support learners with specific needs without singling them out?","How do I evaluate whether AI-assisted differentiation is actually improving learning outcomes for the learners it is intended to support, rather than simply generating more varied materials?"]},
+ {n:15,can:"I can use AI to help provide feedback in responsible ways",desc:"How transparent and effective is the way I integrate AI into feedback processes?",questions:["When I use AI to generate feedback for learners, how do I communicate to them that AI has been involved?","When AI feedback and my own professional judgment diverge, how do I handle that divergence transparently with learners?","How do I know whether AI-assisted feedback is actually improving learner performance and self-regulation over time, rather than simply providing more feedback more quickly?"]}],
+ probe:"Ask for a short communicative practice activity; check whether the goal is clear and meaning comes before accuracy."},
+{id:6,p:"III",title:"Create expanded language learning opportunities",
+ paras:[
+ ["Overview","The question of whether artificial intelligence adds value to language teaching and learning requires a qualitative judgment of what AI use makes possible that was either impossible or pragmatically impractical previously. A useful starting point in this judgment is whether AI use replicates existing practice or genuinely expands what teachers and learners can do. What counts as desirable change is context-dependent and ideologically contested (Alim & Paris, 2017; Hornberger & Johnson, 2007; Pennycook, 2010), so Guideline 6 does not focus on examples of promising use; rather, it explores how the intentional use of artificial intelligence can create affordances that expand learner opportunity, enhance learner agency and increase the teachers’ capacity. These criteria are not a checklist: they can be applied together or separately depending on the context and goals of language education in any specific setting."],
+ ["Learner opportunity","Expanding learner opportunity involves the use of artificial intelligence to generate learning affordances that were previously unavailable or prohibitively resource-intensive. Examples of such affordances include providing opportunities for communicative practice in languages for which human talking partners are scarce, and generating personalised feedback at a scale that would be impractical for most teachers. The key diagnostic is that the use of AI in such cases involves the transformation of the language learning experience, as opposed to the superficial or tokenistic reproduction, in a faster and less costly format, of activities that already existed, such as drill exercises and closed-form questions. The speed with which generative AI can generate drill-type items (for example, vocabulary practice or multiple-choice questions) should be weighed against their variable language-learning potential, ensuring that such exercises serve clear pedagogical purposes and complement, rather than replace, higher-involvement and meaning-focused work."],
+ ["Learner agency","A second criterion is the impact of artificial intelligence on learner agency, i.e., their capacity to direct, shape and take ownership of their learning. The transformative use of artificial intelligence involves practices and resources that support learners in setting their own learning goals, evaluating their own output and making meaningful choices about how and what to learn. This is to be contrasted with usages of artificial intelligence which constrain agency, either by algorithmically channelling learners through pre-structured learning pathways or by foregrounding easily measurable outcomes. What differentiates transformative use from mere automation is the degree of control that learners enjoy over their learning goals, process and outcomes. This is especially important for language education, which is inextricably linked to considerations of identity, motivation and willingness to communicate, all of which may be impacted by the use of AI (Fathi et al., 2024; Liu & Reinders, 2025; Yuan & Liu, 2025)."],
+ ["Teacher capacity","Turning to the teachers, the third criterion for the intentional transformation of the language learning experience concerns what AI makes possible for teachers. When thinking of teacher capacity, the focus is not just on time saved but on the expansion of their pedagogical horizons. Automation of well-specified, low-judgement tasks (e.g., first-pass feedback, routine differentiation) is valuable insofar as it frees teacher time for work that is difficult to automate responsibly: interpreting learner trajectories, building classroom relationships and orchestrating dialogic interaction. However, the use of AI to merely replicate what teachers already did does not genuinely expand capacity in the sense discussed here. AI becomes valuable when it helps teachers notice what they would otherwise miss, explore new pedagogical approaches or design learning experiences that would otherwise have been beyond their reach. Transformative education, in this sense, involves making teachers more capable and more thoughtful practitioners."]],
+ comps:[
+ {n:16,can:"I can use AI to transform language learning experiences",desc:"To what extent do the AI-assisted tasks I design transform the language learning experience?",questions:["What is one example of a learning opportunity you created using AI that would otherwise not be feasible in your classroom or learning context? In what ways have students benefited from this?","What would be lost if I removed AI from a task entirely?","How do the AI-supported activities I use complement meaning-focused work? What pedagogical purposes do they serve beyond efficiency?","What are the learning outcomes that my AI-supported activities serve, and how well do they align with my instructional goals?"]},
+ {n:17,can:"I can use AI in ways that support the agency of language learners",desc:"To what extent do the AI-assisted tasks I design increase learner agency?",questions:["Do the AI tools I use open up choices for learners, or do they channel them through pre-structured pathways?","How much control do learners have over their goals, process and outcomes?","How might the AI tools I use affect learners’ sense of ownership over their language learning?"]},
+ {n:18,can:"I can improve my teacher capacity through the use of AI",desc:"To what extent do the AI-assisted tasks I design improve my teacher capacity?",questions:["How am I using the time that is saved by delegating aspects of my work to artificial intelligence?","In what ways might AI help me notice things about my learners or my practice that I would otherwise have missed?","Which of the AI tools I use are helping me do new things as a language teacher, and which ones are helping me do the same things more efficiently?"]}],
+ probe:"Ask for an activity that would be hard to do without AI; judge whether it is new or only faster."},
+{id:7,p:"IV",title:"Prepare learners for critical, healthy engagement with AI",
+ paras:[
+ ["Overview","Artificial intelligence is increasingly present in the lives of language learners, both inside and beyond the classroom, often without critical framing that would ensure its effective and safe use. This guideline examines how language education can provide learners with competences needed to engage with AI tools and AI output in a thoughtful, ethical and effective way. This involves developing AI literacy skills, ensuring learner well-being in learning environments where human and non-human input co-exist, and preserving the learners’ identity, voice and plurilingual repertoire in spite of the dominant/standardised norms and content that LLMs tend to (re)produce."],
+ ["AI literacy","Language education is well positioned to foster the competences that learners need to develop AI literacy, especially when working in traditions that foster critical literacy (Edge, 2006; Pennycook, 2010). Evaluating texts for accuracy, register, communicative and cultural appropriateness and ideological stance are some of the practices that are likely to exist in language learning curricula, and these can be readily leveraged to compare human- and AI-generated texts. Language teachers can rely on established disciplinary strengths to help learners understand how discourse is generated, and classroom work can extend the collaborative critique of hallucinations and embedded bias. Similarly, existing practices in teaching speaking and writing can be deployed to develop effective prompting strategies, and to interrogate, revise, and respond to AI output. Such activities can simultaneously function as language learning and AI literacy education."],
+ ["Learner well-being","To ensure learner well-being, teachers can take steps to calibrate AI-supported tasks and practice opportunities with authentic human interaction. Among other things, they can monitor for isolation, fatigue and disengagement associated with excessive screen time or AI overuse (Deep & Chen, 2025; Lepp et al., 2022; Zhang & Liu, 2025). An additional concern is that digital routines in the language classroom should remain age-appropriate and consistent with the learners’ cognitive strengths and needs."],
+ ["Learner identity","A third concern relates to learner identity, and the risk that this may be eroded by the increase in AI-supported practices. Language education has a long humanist tradition, with a commitment to voice, personal narrative and respect for diversity that can be usefully brought to bear here. For example, teachers may design AI-supported tasks that use learner experience and personal narrative as the starting point, treating AI-generated content as a foil or talking partner rather than a model, and inviting learners to compare, contest and personalise its output. Another possibility involves using AI-supported speaking and writing tasks in ways that preserve space for genuine authorial choice, by framing AI as a resource for drafting or editing rather than a source of finished text. Additionally, it is possible to leverage the multilingual capabilities of AI to create space for dynamic cross-linguistic practice, using translation, comparison and code-switching as resources for meaning-making."]],
+ comps:[
+ {n:19,can:"I can use AI to support the development of (critical) literacy skills",desc:"How well do I integrate language practice and AI literacy development in my teaching practice?",questions:["Which critical literacy practices in my current teaching can I readily transfer to the evaluation of AI-generated texts?","How do I help learners critique AI-generated content, and what language learning opportunities does this create?","What can I do to integrate AI literacy work in meaningful language learning activity rather than treat it as a separate technical skill?","How might effective prompting be taught as a language learning activity (e.g., by connecting to existing work on register, genre, and communicative purpose)?"]},
+ {n:20,can:"I can use AI to nurture learners’ well-being",desc:"How effectively do I preserve learner well-being in an AI-assisted environment?",questions:["What signs of fatigue, disengagement, or over-reliance on AI do I look for during AI-supported activities? How do I respond when I notice them?","How do I adapt AI-supported tasks to accommodate learners with different cognitive strengths, learning differences, or levels of digital confidence?","What can I do to encourage learners to reflect on their own experience of AI-assisted learning, its effect on their well-being and possible over-dependence?"]},
+ {n:21,can:"I can use AI to support the development of the learners’ identity",desc:"How well do the AI-assisted tasks that I design affirm learner identity?",questions:["What are my teaching options, when AI-supported tasks appear to be producing uniform or formulaic output that overrides learner voice?","In what ways do I invite learners to draw on their own experiences and perspectives to compare, contest, or personalise AI-generated content?","What procedures do I have in place to help learners notice their authorial choice, tone, stance, and personal expression and compare them to AI output?"]}],
+ probe:"Have the chatbot write a short text on a topic you know well and critique its accuracy, register and stance."},
+{id:8,p:"IV",title:"Empower language teachers as reflective professionals",
+ paras:[
+ ["Overview","Language teachers working in AI-assisted classrooms must simultaneously manage the immediate demands of instruction and maintain a reflective distance from their practice. Artificial intelligence, used thoughtfully, can support both of these demands by helping teachers plan more deliberately, observe more systematically, and interpret their teaching more deeply. Guideline 8 draws on established frameworks for reflective practice (Farrell, 2022; Schön, 1983) to propose ways in which AI can support teachers as inquirers into their own language teaching."],
+ ["Reflection","Just like any other instance of teaching, AI-assisted language education also requires that teachers engage in regular reflection about their professional practice. This involves being able to effectively plan forward (reflection-for-action), which can be supported, for example, by generating variants of a lesson or activity with different degrees of autonomy (e.g., tightly scaffolded vs. open-ended), or counterfactual scenarios (e.g., “what would happen if I only had one student?”) and making structured comparisons between them. It also involves the ability to make pedagogical judgments in (almost) real time, by deploying keen observation skills and pedagogical sensitivity for monitoring the implementation of AI-assisted activities. Finally, conversational agents can be leveraged to provide input and feedback after lessons or longer instructional sequences, prompting reflection on the less “accessible aspects of teachers’ work” (D. Freeman, 2016, p. 208), and thus making professional action more purposeful."],
+ ["Professional development","Artificial intelligence can also be used to support forms of professional development, such as classroom-based inquiry, whether framed as action research (Burns, 2010), exploratory practice (Hanks, 2017), or teacher-led scholarship (Sato & Loewen, 2022). For example, teachers can assign large language models the role of a critical friend whose task it is to help define and collaboratively refine a teaching-related puzzle. Alternatively, they could reformulate broad areas of investigation into more precise and researchable research questions. Assuming ethical and legal safeguards are met (see Section 2.3), artificial intelligence can also be used to transcribe audio or video recordings of classroom interactions, identify recurring patterns such as specific grammatical deviations or discourse markers, or compare student outputs or proficiency across lessons or groups, thus facilitating systematic analysis."],
+ ["Teacher reflexivity","With appropriate prompting, AI can promote teacher reflexivity (Edge, 2011) by helping teachers theoretically position themselves and their teaching practices. Choices about how AI is used inevitably position language education within a broader landscape of values. For example, a teacher who routinely uses AI to generate multiple-choice grammar items may be communicating to learners that language learning is mostly about accuracy and measurable outcomes. By contrast, a teacher who uses the same tools to scaffold creative writing might be making different statements about what language education is for. Using AI tools to interrogate and make explicit the pedagogical assumptions embedded in a lesson plan or activity, or to propose an alternative version grounded in a different set of values, can make these choices visible and deliberate rather than habitual. Over time, such reflective habits shape how learners, school leaders, policymakers, and the public come to understand language teaching as an intellectually serious and socially committed professional practice."]],
+ comps:[
+ {n:22,can:"I can use AI to strengthen my reflective practice",desc:"How rigorously do I use AI to reflect on my teaching practices?",questions:["How often do I use AI tools to revisit a lesson or activity?","When I ask an AI tool to comment on my teaching, do I provide enough contextual detail for its feedback to be genuinely useful?","How well do the patterns an AI tool identifies in my practice align with my own professional interpretations?","How might I systematically record AI-assisted reflections over time to track the development of my thinking?"]},
+ {n:23,can:"I can critically reflect on my use of AI",desc:"How critically do I use AI to systematically explore aspects of my teaching practice?",questions:["How do I identify which aspects of my teaching are worth investigating?","Which aspects of classroom-based inquiry can be handled well by artificial intelligence and which require more human engagement?","Do I use AI tools to surface assumptions in my lesson plans or materials that I might not have noticed myself, or do I mainly use them to confirm decisions I have already made?"]},
+ {n:24,can:"I can align my use of AI with my teaching values",desc:"How deeply can I reflect on the values implicit in my use of artificial intelligence?",questions:["Thinking about the AI-supported activities I use most frequently, what do they collectively suggest about my teaching beliefs?","How would I explain the values embedded in my AI use to a learner, a parent, or a policymaker?"]}],
+ probe:"Describe a lesson and ask for comments; judge whether it surfaced assumptions or only confirmed your choices."}
+];
+const ICONS = {
+  I:'<path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5C16.5 22.15 20 17.25 20 12V6L12 2z"/><polyline points="9 12 11 14 15 10"/>',
+  II:'<path d="M12 22c5.5-2 9-6.5 9-11V5l-9-3-9 3v6c0 4.5 3.5 9 9 11z"/><path d="M8 12c1-1.5 2.5-2 4-2s3 .5 4 2"/><circle cx="10" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="9" r="1" fill="currentColor" stroke="none"/>',
+  III:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+  IV:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>'};
+const EVENT = "EuroCALL AI SIG Webinar (December 2026)";
+const TITLE = "A first look at the AI Lang Framework";
+const EMAIL = "achilleas@kostoulas.com";
+const DRAFT = "This resource draws on a draft version of the AI Lang Guidelines (last revised 9 December 2026). Its content has not been granted full approval by the ECML.";
+const APP_ID = "ailang-explorer-workshop";
+const OLD_IDS = ["ailang-guidelines-explorer"];
+const STORE_KEY = "ailang-eurocall-webinar-2026-12";
+const PADLET = "https://padlet.com/aikostoulas/a-first-look-at-the-ecml-guidelines-s0261jiyiswdty1pm8so";
+const PDFMAKE = "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/";
+const PHEX = {I:"1B3341",II:"1D3A2D",III:"2C2A50",IV:"4F2A1C"};
+const FIELDS = ["oChoice","oMean","oWhy","oRisk","situation","hardWhy","helpWhy","tool","prompt","notice"];
+const ORIENT_QS = [["oChoice","Why have you chosen this guideline?"],["oMean","What do you think it means?"],["oWhy","Why is it important?"],["oRisk","In what ways might the uncritical, unethical, unreflective use of AI compromise this?"]];
+const $ = id => document.getElementById(id);
+const cap = s => s[0].toUpperCase()+s.slice(1);
+
+function blank(){return {names:[""],irrelevant:{},g:null,oChoice:"",oMean:"",oWhy:"",oRisk:"",situation:"",notes:{},hardest:null,helpful:null,hardWhy:"",helpWhy:"",skipped:false,tool:"",prompt:"",notice:""};}
+let S = blank(), page = 0, pendingG = null;
+
+const G = () => DATA.find(d => d.id === S.g) || null;
+const qid = (c,i) => "c"+c.n+"q"+i;
+function qById(id){ for (const d of DATA) for (const c of d.comps) for (let i=0;i<c.questions.length;i++) if (qid(c,i)===id) return {d,c,i,text:c.questions[i]}; return null; }
+function hasWork(){ return FIELDS.some(k => (S[k]||"").trim()) || S.skipped || S.hardest || S.helpful || Object.values(S.notes).some(v => (v||"").trim()); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,4600); }
+function el(tag, attrs={}, ...kids){
+  const e=document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)){ if (k==="class") e.className=v; else if (k==="text") e.textContent=v; else if (v!==null && v!==undefined && v!==false) e.setAttribute(k,v===true?"":v); }
+  for (const k of kids){ if (k!=null) e.append(k); }
+  return e;
+}
+function badge(p){
+  const b=el("span",{class:"pbadge"});
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[p]+'</svg>';
+  return b;
+}
+
+/* ---------- browser storage (this device only) ---------- */
+let storeOK = false;
+try{ const k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); storeOK=true; }catch(e){ storeOK=false; }
+if(!storeOK){
+  const n=$("pv-store"); n.textContent="";
+  n.append(el("strong",{text:"This browser is not keeping your answers."})," They are not sent to anyone, but they will be lost when you close the page. Download a copy before you leave.");
+}
+function readStore(){ if(!storeOK) return null; try{ const o=JSON.parse(localStorage.getItem(STORE_KEY)||"null"); return o&&o.S?o:null; }catch(e){ return null; } }
+let saveT=null;
+function persist(){ if(!storeOK) return; clearTimeout(saveT); saveT=setTimeout(()=>{ saveT=null; try{ localStorage.setItem(STORE_KEY,JSON.stringify({S,page,savedAt:Date.now()})); }catch(e){} },250); }
+function flush(){ if(!storeOK||!saveT) return; clearTimeout(saveT); saveT=null; try{ localStorage.setItem(STORE_KEY,JSON.stringify({S,page,savedAt:Date.now()})); }catch(e){} }
+window.addEventListener("pagehide",flush);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); });
+function clearStore(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+
+/* header height drives the sticky right column */
+const hdr=$("top");
+const hro=new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px"));
+hro.observe(hdr);
+
+/* ---------- introduction: framework at a glance ---------- */
+function renderFw(){
+  const box=$("fw"); box.textContent="";
+  ["I","II","III","IV"].forEach(r=>{
+    const ol=el("ol");
+    DATA.filter(d=>d.p===r).forEach(d=>ol.append(el("li",{},el("b",{text:String(d.id)}),el("span",{text:d.title}))));
+    box.append(el("div",{class:"pcard","data-p":r},
+      el("div",{class:"ph"},badge(r),el("span",{text:"Principle "+r+": "+cap(PN[r])})),
+      ol));
+  });
+}
+
+/* ---------- names ---------- */
+function resetFor(g){ const n=S.names; S=blank(); S.names=n; S.g=g; }
+function cleanNames(){ return S.names.map(n=>String(n||"").trim()).filter(Boolean); }
+function renderNames(){
+  const box=$("names"); box.textContent="";
+  S.names.forEach((v,i)=>{
+    const inp=el("input",{type:"text",id:"name-"+i,placeholder:"First name and last name","aria-label":"Name "+(i+1),autocomplete:"name"});
+    inp.value=v;
+    inp.addEventListener("input",()=>{ S.names[i]=inp.value; renderP3(); persist(); });
+    const row=el("div",{class:"namerow"},inp);
+    if(S.names.length>1){
+      const rm=el("button",{type:"button",class:"iconbtn","aria-label":"Remove name "+(i+1),title:"Remove this name",text:"×"});
+      rm.addEventListener("click",()=>{ S.names.splice(i,1); renderNames(); renderP3(); persist(); });
+      row.append(rm);
+    }
+    box.append(row);
+  });
+}
+$("add-name").addEventListener("click",()=>{ S.names.push(""); renderNames(); persist(); $("name-"+(S.names.length-1)).focus(); });
+
+/* ---------- copying ---------- */
+async function copyText(text, fallbackEl, okMsg){
+  if(!text.trim()){ toast("There is nothing to copy yet."); return; }
+  try{ await navigator.clipboard.writeText(text); toast(okMsg||"Copied. You can paste it on the Padlet."); }
+  catch(e){
+    if(fallbackEl){ fallbackEl.focus(); fallbackEl.select(); toast("Copying is blocked here. The text is selected: press Ctrl+C (or Cmd+C) to copy it."); }
+    else toast("Copying is blocked here. Select the text and copy it yourself.");
+  }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const k=b.dataset.copy; copyText(S[k]||"", $(k));
+});
+function allAnswers(){
+  const d=G(); const lines=[];
+  const n=cleanNames(); if(n.length) lines.push(n.join(", "));
+  if(d) lines.push("Guideline "+d.id+": "+d.title);
+  ORIENT_QS.forEach(([k,q])=>{ if((S[k]||"").trim()) lines.push("", q, S[k].trim()); });
+  return lines.join("\n");
+}
+$("copyall").addEventListener("click",()=>{
+  const has=ORIENT_QS.some(([k])=>(S[k]||"").trim());
+  if(!has){ toast("Write at least one answer first."); return; }
+  copyText(allAnswers(), null, "All your answers were copied. Open the Padlet and paste them there.");
+});
+
+/* ---------- guideline select ---------- */
+function buildSelect(){
+  const sel=$("gsel"); sel.textContent="";
+  sel.append(el("option",{value:"",text:"Select a guideline"}));
+  ["I","II","III","IV"].forEach(r=>{
+    const og=el("optgroup",{label:"Principle "+r+": "+cap(PN[r])});
+    DATA.filter(d=>d.p===r).forEach(d=>og.append(el("option",{value:String(d.id),text:"Guideline "+d.id+": "+d.title})));
+    sel.append(og);
+  });
+}
+$("gsel").addEventListener("change",e=>{
+  const v=e.target.value?Number(e.target.value):null;
+  if (S.g && v!==S.g && hasWork()){ pendingG=v; $("gconfirm").hidden=false; e.target.value=String(S.g); return; }
+  if (v!==S.g){ resetFor(v); }
+  renderAll(); persist();
+});
+$("gc-yes").addEventListener("click",()=>{ resetFor(pendingG); pendingG=null; $("gconfirm").hidden=true; renderAll(); persist(); toast("Guideline changed. Your notes were cleared."); });
+$("gc-no").addEventListener("click",()=>{ pendingG=null; $("gconfirm").hidden=true; });
+
+function chip(id){
+  const d=G(); const c=$(id); c.textContent=""; if(!d) return;
+  const b=badge(d.p); b.title="Principle "+d.p+": "+cap(PN[d.p]);
+  b.append(el("span",{class:"sr",text:"Principle "+d.p+", "+PN[d.p]+": "}));
+  c.append(b, el("span",{class:"gtxt",text:"Guideline "+d.id+": "+d.title}));
+}
+
+/* ---------- page 1: Orient ---------- */
+function renderP1(){
+  const d=G();
+  chip("g1-preview"); $("g1-preview").hidden=!d;
+  $("g1-gq").hidden=!d; $("g1-gq").textContent=d?("AI-assisted language education should be "+PN[d.p]+". "+PQ[d.p]):"";
+  document.querySelectorAll("[data-needs-g]").forEach(t=>t.disabled=!d);
+  $("o-hint").hidden=!!d; $("to-engage").disabled=!d;
+  const rq=$("rq-body"), gt=$("gt-body");
+  rq.textContent=""; gt.textContent="";
+  if(!d){
+    rq.append(el("p",{class:"empty",text:"Select a guideline to see its competences and reflection questions."}));
+    gt.append(el("p",{class:"empty",text:"The text of your guideline will appear here."}));
+    return;
+  }
+  d.comps.forEach(c=>{
+    const ul=el("ul"); c.questions.forEach(q=>ul.append(el("li",{text:q})));
+    rq.append(el("details",{class:"rq"},
+      el("summary",{},el("span",{class:"cnum",text:String(c.n)}),el("span",{class:"ccan",text:c.can}),el("span",{class:"chev","aria-hidden":"true"}),el("span",{class:"cdesc",text:c.desc})),
+      ul));
+  });
+  d.paras.forEach(([h,t],i)=>{
+    const det=el("details",{class:"gs",name:"gtext"},el("summary",{},el("span",{text:h}),el("span",{class:"chev","aria-hidden":"true"})),el("p",{text:t}));
+    if(i===0) det.open=true;
+    gt.append(det);
+  });
+}
+
+/* ---------- page 2: Engage ---------- */
+function answered(c){ return c.questions.filter((q,i)=>(S.notes[qid(c,i)]||"").trim()).length; }
+function renderP2(){
+  const d=G(); if(!d) return;
+  chip("g2-chip");
+  const box=$("comps"); const open=new Set([...box.querySelectorAll("details[open]")].map(x=>x.dataset.c)); box.textContent="";
+  d.comps.forEach(c=>{
+    const bd=el("span",{class:"badge",id:"badge-"+c.n});
+    const sum=el("summary",{},
+      el("span",{class:"cnum",text:String(c.n)}),
+      el("span",{class:"ccan",text:c.can}),
+      el("span",{class:"cside"},bd,el("span",{class:"chev","aria-hidden":"true"})),
+      el("span",{class:"cdesc",text:c.desc}));
+    const qs=el("div",{class:"qs"});
+    c.questions.forEach((q,i)=>{
+      const id=qid(c,i);
+      const ta=el("textarea",{id:"n-"+id,rows:"2",placeholder:"Our answer or position…","aria-label":"Notes on: "+q});
+      ta.value=S.notes[id]||"";
+      ta.addEventListener("input",()=>{S.notes[id]=ta.value; updateBadge(c); persist();});
+      const bh=el("button",{type:"button",class:"mark hard","data-q":id,"data-kind":"hardest","aria-pressed":"false",text:"Hardest"});
+      const bp=el("button",{type:"button",class:"mark help","data-q":id,"data-kind":"helpful","aria-pressed":"false",text:"Most helpful"});
+      [bh,bp].forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.kind; S[k]=(S[k]===id)?null:id; renderMarks(); persist(); }));
+      qs.append(el("div",{class:"q",id:"q-"+id},el("p",{class:"qtext",text:q}),ta,el("div",{class:"marks"},bh,bp)));
+    });
+    const det=el("details",{class:"comp","data-c":String(c.n)},sum,qs);
+    if (open.has(String(c.n))) det.open=true;
+    const cb=el("input",{type:"checkbox",id:"irr-"+c.n});
+    cb.checked=!!S.irrelevant[c.n];
+    const wrap=el("div",{class:"cwrap"+(cb.checked?" is-irr":"")},det,el("label",{class:"irr",for:"irr-"+c.n},cb,el("span",{text:"This is not very relevant to my professional situation"})));
+    cb.addEventListener("change",()=>{ if(cb.checked) S.irrelevant[c.n]=true; else delete S.irrelevant[c.n]; wrap.classList.toggle("is-irr",cb.checked); persist(); });
+    box.append(wrap);
+    updateBadge(c);
+  });
+  renderMarks();
+}
+function updateBadge(c){ const b=$("badge-"+c.n); if(b) b.textContent=answered(c)+" of "+c.questions.length+" answered"; }
+function renderMarks(){
+  document.querySelectorAll(".mark").forEach(b=>b.setAttribute("aria-pressed",String(S[b.dataset.kind]===b.dataset.q)));
+  document.querySelectorAll(".q").forEach(q=>{ const id=q.id.slice(2); q.classList.toggle("is-hard",S.hardest===id); q.classList.toggle("is-help",S.helpful===id); });
+  setPick("pick-hard",S.hardest&&qById(S.hardest)); setPick("pick-help",S.helpful&&qById(S.helpful));
+}
+function setPick(id,q){ const e=$(id); e.textContent=q?q.text:"Not chosen yet"; e.classList.toggle("empty",!q); }
+
+/* ---------- page 3: Try ---------- */
+function mailHref(){
+  const d=G();
+  const subj="EuroCALL AI SIG webinar: our worksheet"+(d?" on Guideline "+d.id:"");
+  const body="Dear Achilleas,\n\nPlease find attached our worksheet"+(d?" on Guideline "+d.id+" ("+d.title+")":"")+" from the EuroCALL AI SIG webinar.\n\nBest wishes,\n"+cleanNames().join(", ");
+  return "mailto:"+EMAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+}
+function renderP3(){
+  document.querySelectorAll("a.mail").forEach(a=>a.href=mailHref());
+  const d=G(); if(!d) return;
+  chip("g3-chip");
+  $("probe-label").textContent="Suggestion for Guideline "+d.id;
+  $("probe-text").textContent=d.probe;
+}
+$("copyaddr").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(EMAIL); toast("Address copied: "+EMAIL); }
+  catch(e){ toast("Copying is not available here. The address is "+EMAIL); }
+});
+
+function renderFields(){ document.querySelectorAll("[data-bind]").forEach(e=>{ const k=e.dataset.bind; if(e.type==="checkbox") e.checked=!!S[k]; else e.value=S[k]||""; }); }
+document.querySelectorAll("[data-bind]").forEach(e=>{
+  e.addEventListener(e.type==="checkbox"?"change":"input",()=>{ const k=e.dataset.bind; S[k]=e.type==="checkbox"?e.checked:e.value; persist(); });
+});
+function renderAll(){
+  $("gsel").value=S.g?String(S.g):"";
+  const d=G(); const m=document.querySelector("main"); if(d) m.dataset.p=d.p; else delete m.dataset.p;
+  renderNames(); renderFields(); renderP1(); renderP2(); renderP3();
+  go(page, true);
+}
+function go(n, quiet){
+  if (n>1 && !S.g) n=1;
+  page=n;
+  for (let i=0;i<=3;i++) $("p"+i).hidden=(i!==n);
+  document.querySelectorAll("#steps button").forEach(b=>{ const t=Number(b.dataset.go); b.disabled=(t>1&&!S.g); if(t===n) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
+  if (!quiet){ window.scrollTo(0,0); persist(); }
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b && !b.disabled) go(Number(b.dataset.go)); });
+
+/* clear answers */
+$("t-clear").addEventListener("click",()=>{ $("clearconfirm").hidden=false; $("cc-no").focus(); });
+$("cc-no").addEventListener("click",()=>{ $("clearconfirm").hidden=true; });
+$("cc-yes").addEventListener("click",()=>{ S=blank(); page=0; clearStore(); $("clearconfirm").hidden=true; renderAll(); toast("Your answers were cleared from this browser."); });
+
+/* ---------- files ---------- */
+const dlPromise = (window.claude && typeof window.claude.use==="function") ? window.claude.use("downloads").catch(()=>null) : Promise.resolve(null);
+function baseName(){
+  const ns=cleanNames().map(n=>n.split(/\s+/).pop().replace(/[^\p{L}\p{N}-]/gu,"")).filter(Boolean);
+  return "AI-Lang-Guideline-"+(S.g||"none")+"_"+(ns.length?ns.slice(0,4).join("-"):new Date().toLocaleDateString("en-CA"));
+}
+async function offer(filename,data){
+  const dl=await dlPromise;
+  if(!dl){
+    if(window.claude){ toast("Saving files is not available in this view. Open the page in a regular browser."); return false; }
+    const blob=(data instanceof Blob)?data:new Blob([data],{type:filename.endsWith(".json")?"application/json":"application/octet-stream"});
+    const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),15000); toast("Downloaded "+filename); return true;
+  }
+  try{ await dl.save({filename,data}); toast("Saved "+filename); return true; }
+  catch(err){
+    const c=err&&err.code;
+    if(c==="declined") toast("Download cancelled.");
+    else if(c==="rate_limited") toast("Another download is waiting for confirmation. Try again in a moment.");
+    else toast("The file could not be saved here. Try again.");
+    return false;
+  }
+}
+function serialize(){ return JSON.stringify({app:APP_ID,version:3,savedAt:new Date().toISOString(),state:S},null,2); }
+function sanitize(src){
+  const st=blank(); for(const k of Object.keys(st)) if(src && k in src) st[k]=src[k];
+  if(st.g!==null && !DATA.some(d=>d.id===Number(st.g))) st.g=null; else if(st.g!==null) st.g=Number(st.g);
+  if(typeof st.notes!=="object"||!st.notes) st.notes={};
+  for(const k of FIELDS) st[k]=String(st[k]||"");
+  for(const k of ["hardest","helpful"]) if(st[k] && !qById(st[k])) st[k]=null;
+  st.skipped=!!st.skipped;
+  st.names=Array.isArray(st.names)&&st.names.length?st.names.map(x=>String(x||"")):[""];
+  const irr={}; if(st.irrelevant&&typeof st.irrelevant==="object") for(const k of Object.keys(st.irrelevant)) if(st.irrelevant[k]) irr[k]=true; st.irrelevant=irr;
+  return st;
+}
+function deserialize(text){
+  let o; try{ o=JSON.parse(text); }catch(e){ throw new Error("This file is not a progress file from this worksheet."); }
+  if(!o||!(o.app===APP_ID||OLD_IDS.includes(o.app))||!o.state) throw new Error("This file is not a progress file from this worksheet.");
+  return sanitize(o.state);
+}
+async function saveProgress(){ await offer(baseName()+".json", serialize()); }
+$("t-load").addEventListener("click",()=>$("file").click());
+$("file").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ S=deserialize(String(r.result)); page=1; renderAll(); persist(); toast(S.g?"Progress loaded: Guideline "+S.g+".":"Progress loaded."); }catch(err){ toast(err.message); } e.target.value=""; };
+  r.onerror=()=>{ toast("The file could not be read. Try choosing it again."); e.target.value=""; };
+  r.readAsText(f);
+});
+
+/* shared worksheet content for the PDF and Word exports */
+function report(){
+  const d=G(); const val=v=>(v&&String(v).trim())?String(v).trim():"–";
+  const comps=[];
+  if(d) d.comps.forEach(c=>{
+    const ids=c.questions.map((q,i)=>qid(c,i));
+    if(!ids.some(id=>(S.notes[id]||"").trim()||S.hardest===id||S.helpful===id)) return;
+    comps.push({c,rows:c.questions.map((q,i)=>({q,hard:S.hardest===ids[i],help:S.helpful===ids[i],note:val(S.notes[ids[i]])}))});
+  });
+  const h=S.hardest&&qById(S.hardest), p=S.helpful&&qById(S.helpful);
+  const irr=d?d.comps.filter(c=>S.irrelevant[c.n]).map(c=>c.n+". "+c.can):[];
+  return {d,val,comps,h,p,irr,names:cleanNames(),date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
+}
+const SOURCE="Source: Kostoulas et al. (2026). Guidelines for the use of artificial intelligence in language education. European Centre for Modern Languages. CC BY-SA.";
+
+/* ---------- PDF export ---------- */
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("load")); document.head.append(s); }); }
+let pdfP=null;
+function pdfLib(){
+  if(window.pdfMake && window.pdfMake.vfs) return Promise.resolve(window.pdfMake);
+  if(!pdfP) pdfP=loadScript(PDFMAKE+"pdfmake.min.js").then(()=>loadScript(PDFMAKE+"vfs_fonts.js")).then(()=>{ if(!window.pdfMake||!window.pdfMake.vfs) throw new Error("nolib"); return window.pdfMake; }).catch(e=>{ pdfP=null; throw e; });
+  return pdfP;
+}
+function pdfDef(){
+  const R=report(), d=R.d;
+  const QA=(q,a)=>[{text:q,style:"q"},{text:R.val(a),margin:[0,0,0,10]}];
+  const L=(label,v)=>({text:[{text:label+" ",bold:true},R.val(v)],margin:[0,0,0,6]});
+  const content=[
+    {text:TITLE,style:"title"},
+    {text:EVENT+" · Worksheet · "+R.date,style:"sub"},
+    L(R.names.length>1?"Participants:":"Participant:",R.names.join(", ")),
+    {text:[{text:"Guideline: ",bold:true},{text:d?("Guideline "+d.id+": "+d.title):"–",bold:true,color:d?"#"+PHEX[d.p]:"#1C2930"}],margin:[0,0,0,4]},
+    L("Principle:",d?(d.p+". AI-assisted language education should be "+PN[d.p]):""),
+    {text:"1. Orient",style:"h1"},
+    ...ORIENT_QS.flatMap(([k,q])=>QA(q,S[k])),
+    {text:"2. Engage",style:"h1"},
+    L("Teaching situation:",S.situation)];
+  if(R.irr.length) content.push(L("Not very relevant to our professional situation:",R.irr.join("; ")));
+  if(!R.comps.length) content.push({text:"No competences worked on.",italics:true,margin:[0,0,0,6]});
+  R.comps.forEach(({c,rows})=>{
+    content.push({text:c.n+". "+c.can,style:"h2"},{text:c.desc,italics:true,color:"#4E6370",margin:[0,0,0,6]});
+    const body=[[{text:"Reflection question",bold:true,fillColor:"#DCE0E6"},{text:"Our notes",bold:true,fillColor:"#DCE0E6"}]];
+    rows.forEach(r=>{
+      const t=[r.q]; if(r.hard) t.push({text:"  [Hardest]",bold:true,color:"#9A4A2E"}); if(r.help) t.push({text:"  [Most helpful]",bold:true,color:"#3F6B57"});
+      body.push([{text:t},{text:r.note}]);
+    });
+    content.push({table:{headerRows:1,widths:["*","*"],dontBreakRows:true,body},layout:{hLineColor:()=>"#C9D1D9",vLineColor:()=>"#C9D1D9",paddingTop:()=>5,paddingBottom:()=>5,paddingLeft:()=>6,paddingRight:()=>6},margin:[0,0,0,10]});
+  });
+  content.push({text:"Our choices",style:"h2"},
+    L("Hardest question:",R.h?R.h.text:""),L("Why it was hard:",S.hardWhy),
+    L("Most helpful question:",R.p?R.p.text:""),L("Why it was helpful:",S.helpWhy),
+    {text:"3. Try",style:"h1"});
+  if(d) content.push(L("Suggestion:",d.probe));
+  if(S.skipped) content.push({text:"Step skipped.",margin:[0,0,0,6]});
+  else content.push(L("Chatbot we used:",S.tool),L("What we asked:",S.prompt),L("What we noticed:",S.notice));
+  content.push({text:DRAFT,fontSize:8,color:"#4E6370",margin:[0,24,0,2]},{text:SOURCE,fontSize:8,color:"#4E6370"});
+  return {pageSize:"A4",pageMargins:[54,54,54,54],info:{title:TITLE,subject:EVENT},content,
+    defaultStyle:{font:"Roboto",fontSize:10.5,lineHeight:1.2,color:"#1C2930"},
+    styles:{title:{fontSize:20,margin:[0,0,0,4]},sub:{fontSize:9.5,color:"#4E6370",margin:[0,0,0,14]},h1:{fontSize:15,color:"#37505D",margin:[0,14,0,8]},h2:{fontSize:12,bold:true,margin:[0,8,0,4]},q:{bold:true,margin:[0,0,0,2]}},
+    footer:(cur,total)=>({text:cur+" / "+total,alignment:"center",fontSize:8,color:"#96A5B2",margin:[0,20,0,0]})};
+}
+async function downloadPdf(){
+  if(!S.g){ toast("Select a guideline first."); go(1); return; }
+  const btns=[...document.querySelectorAll('[data-act="pdf"]')]; btns.forEach(b=>{ b.disabled=true; b.dataset.l=b.textContent; b.textContent="Preparing PDF…"; });
+  try{
+    const pm=await pdfLib();
+    const blob=await new Promise((res,rej)=>{ try{ pm.createPdf(pdfDef()).getBlob(res); }catch(e){ rej(e); } });
+    await offer(baseName()+".pdf",blob);
+  }catch(err){ toast("The PDF could not be created. Check your connection and try again, or download the Word document."); }
+  finally{ btns.forEach(b=>{ b.disabled=false; b.textContent=b.dataset.l||"Download PDF"; }); }
+}
+
+/* ---------- Word export ---------- */
+function buildDocx(){
+  const D=window.docx; if(!D) throw new Error("nolib");
+  const {Document,Paragraph,TextRun,HeadingLevel,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle}=D;
+  const R=report(), d=R.d;
+  const P=(runs,opts={})=>new Paragraph(Object.assign({children:Array.isArray(runs)?runs:[new TextRun(String(runs))],spacing:{after:120}},opts));
+  const L=(label,v)=>P([new TextRun({text:label+" ",bold:true}),new TextRun(R.val(v))]);
+  const QA=(q,a)=>[P([new TextRun({text:q,bold:true})],{spacing:{after:40}}),P(R.val(a))];
+  const H=(t,l)=>new Paragraph({text:t,heading:l,spacing:{before:240,after:120}});
+  const kids=[
+    new Paragraph({text:TITLE,heading:HeadingLevel.TITLE,spacing:{after:120}}),
+    P([new TextRun({text:EVENT+" · Worksheet · "+R.date,color:"4E6370"})]),
+    L(R.names.length>1?"Participants:":"Participant:",R.names.join(", ")),
+    P([new TextRun({text:"Guideline: ",bold:true}),new TextRun({text:d?("Guideline "+d.id+": "+d.title):"–",bold:true,color:d?PHEX[d.p]:undefined})]),
+    L("Principle:",d?(d.p+". AI-assisted language education should be "+PN[d.p]):""),
+    H("1. Orient",HeadingLevel.HEADING_1),
+    ...ORIENT_QS.flatMap(([k,q])=>QA(q,S[k])),
+    H("2. Engage",HeadingLevel.HEADING_1),
+    L("Teaching situation:",S.situation)];
+  const cb={style:BorderStyle.SINGLE,size:4,color:"C9D1D9"}, cellB={top:cb,bottom:cb,left:cb,right:cb};
+  const cell=(children,shade)=>new TableCell({children,borders:cellB,margins:{top:80,bottom:80,left:100,right:100},shading:shade?{type:ShadingType.CLEAR,color:"auto",fill:"DCE0E6"}:undefined});
+  if(R.irr.length) kids.push(L("Not very relevant to our professional situation:",R.irr.join("; ")));
+  if(!R.comps.length) kids.push(P("No competences worked on."));
+  R.comps.forEach(({c,rows})=>{
+    kids.push(H(c.n+". "+c.can,HeadingLevel.HEADING_2), P([new TextRun({text:c.desc,italics:true})]));
+    const tr=[new TableRow({tableHeader:true,children:[cell([P([new TextRun({text:"Reflection question",bold:true})],{spacing:{after:0}})],true),cell([P([new TextRun({text:"Our notes",bold:true})],{spacing:{after:0}})],true)]})];
+    rows.forEach(r=>{
+      const runs=[new TextRun(r.q)];
+      if(r.hard) runs.push(new TextRun({text:"  [Hardest]",bold:true,color:"9A4A2E"}));
+      if(r.help) runs.push(new TextRun({text:"  [Most helpful]",bold:true,color:"3F6B57"}));
+      tr.push(new TableRow({children:[cell([P(runs,{spacing:{after:0}})]),cell([P(r.note,{spacing:{after:0}})])]}));
+    });
+    kids.push(new Table({rows:tr,width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[4600,4400]}));
+  });
+  kids.push(H("Our choices",HeadingLevel.HEADING_2),
+    L("Hardest question:",R.h?R.h.text:""), L("Why it was hard:",S.hardWhy),
+    L("Most helpful question:",R.p?R.p.text:""), L("Why it was helpful:",S.helpWhy),
+    H("3. Try",HeadingLevel.HEADING_1));
+  if(d) kids.push(L("Suggestion:",d.probe));
+  if(S.skipped) kids.push(P("Step skipped."));
+  else kids.push(L("Chatbot we used:",S.tool),L("What we asked:",S.prompt),L("What we noticed:",S.notice));
+  kids.push(new Paragraph({spacing:{before:360,after:40},children:[new TextRun({text:DRAFT,size:18,color:"4E6370"})]}),
+    new Paragraph({children:[new TextRun({text:SOURCE,size:18,color:"4E6370"})]}));
+  return new Document({creator:R.names.join(", ")||EVENT,title:TITLE,styles:{default:{document:{run:{font:"Calibri",size:22}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},children:kids}]});
+}
+async function wordBlob(){ return window.docx.Packer.toBlob(buildDocx()); }
+async function downloadWord(){
+  if(!S.g){ toast("Select a guideline first."); go(1); return; }
+  if(!window.docx){ toast("The Word export could not load. Check your connection and reload, or download the PDF."); return; }
+  try{ await offer(baseName()+".docx",await wordBlob()); }
+  catch(err){ toast("The Word document could not be created. Try the PDF instead."); }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act; if(a==="pdf") downloadPdf(); else if(a==="word") downloadWord(); else saveProgress();
+});
+
+/* ---------- boot ---------- */
+buildSelect(); renderFw();
+function start(data){
+  const src=(data && data.S)?data:readStore();
+  if(src){ try{ S=sanitize(src.S); page=Number.isInteger(src.page)?src.page:0; }catch(e){ S=blank(); page=0; } }
+  renderAll();
+  setTimeout(()=>{ pdfLib().catch(()=>{}); },4000);
+}
+window.claude?.hot?.snapshot?.(()=>({S,page}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+window.__app={get S(){return S},set S(v){S=v},renderAll,go,serialize,deserialize,wordBlob,buildDocx,pdfDef};
+}
+</script>
+</body>
+</html>
